@@ -70,7 +70,7 @@ multiscrape:
     sensor:
       - unique_id: ha_latest_version
         name: Latest version
-        select: ".release-date"
+        select: ".version"
         value_template: "{{ value | trim }}"
       - unique_id: ha_release_date
         icon: >-
@@ -80,17 +80,17 @@ multiscrape:
             mdi:bat
           {% endif %}
         name: Release date
-        select: ".release-date"
+        select: ".version"
         attribute: "title"
         value_template: "{{ (value.split('released')[1]) }}"
     binary_sensor:
       - unique_id: ha_version_check
         name: Latest version == 2021.7.0
-        select: ".release-date"
+        select: ".version"
         value_template: '{{ value | trim == "2021.7.0" }}'
         attributes:
           - name: Release notes link
-            select: ".release-date"
+            select: ".version"
             attribute: href
 ```
 
@@ -114,7 +114,7 @@ _Inside the multiscrape.yaml file. Syntax is the same but starting at the resour
   sensor:
     - unique_id: ha_latest_version
       name: Latest version
-      select: ".release-date"
+      select: ".version"
       value_template: "{{ value | trim }}"
     - unique_id: ha_release_date
       icon: >-
@@ -124,17 +124,17 @@ _Inside the multiscrape.yaml file. Syntax is the same but starting at the resour
           mdi:bat
         {% endif %}
       name: Release date
-      select: ".release-date"
+      select: ".version"
       attribute: "title"
       value_template: "{{ (value.split('released')[1]) }}"
   binary_sensor:
     - unique_id: ha_version_check
       name: Latest version == 2021.7.0
-      select: ".release-date"
+      select: ".version"
       value_template: '{{ value | trim == "2021.7.0" }}'
       attributes:
         - name: Release notes link
-          select: ".release-date"
+          select: ".version"
           attribute: href
 ```
 
@@ -373,11 +373,11 @@ data:
   sensor:
     - unique_id: ha_latest_version
       name: Latest version
-      select: ".release-date"
+      select: ".version"
       value_template: "{!{ value | trim }!}"
     - unique_id: ha_release_date
       name: Release date
-      select: ".release-date"
+      select: ".version"
       attribute: "title"
       value_template: "{!{ (value.split('released')[1]) }!}"
 ```
