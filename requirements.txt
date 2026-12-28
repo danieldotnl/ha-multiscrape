@@ -1,7 +1,7 @@
 colorlog==6.12.0
-pytest-homeassistant==2026.11.0
+pytest-homeassistant[bluetooth]==2026.12.3
 pip>=26.0,<27
 lxml>=4.9.1
 beautifulsoup4>=4.12.2
-ruff==0.17.4
+ruff==0.17.8
 pytest-timeout==2.4.0
